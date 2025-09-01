@@ -9,6 +9,14 @@ requirements = []
 path = 'contracts/Kiosafe.clar'
 clarity_version = 3
 epoch = 3.1
+[contracts.KioskMaintenance]
+path = 'contracts/KioskMaintenance.clar'
+clarity_version = 3
+epoch = 3.1
+[contracts.KioskAnalytics]
+path = 'contracts/KioskAnalytics.clar'
+clarity_version = 3
+epoch = 3.1
 [repl.analysis]
 passes = ['check_checker']
 

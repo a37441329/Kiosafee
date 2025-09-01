@@ -8,6 +8,7 @@ Kiosafe enables secure, decentralized authentication for kiosk systems. Users re
 
 ## Features
 
+### Core Authentication (Kiosafe.clar)
 - **User Registration**: Register with fingerprint hash and QR code
 - **Kiosk Registration**: Register kiosks with location and metadata
 - **Dual Authentication**: Authenticate using fingerprint or QR code
@@ -15,6 +16,21 @@ Kiosafe enables secure, decentralized authentication for kiosk systems. Users re
 - **Reusable Identity**: Single identity works across all registered kiosks
 - **Statistics Tracking**: Track usage metrics for users and kiosks
 - **Admin Controls**: Contract owner can manage user/kiosk status
+
+### Maintenance Management (KioskMaintenance.clar)
+- **Maintenance Scheduling**: Preventive, corrective, and emergency maintenance
+- **Incident Reporting**: Complete incident lifecycle management
+- **Reputation System**: Dynamic scoring affecting kiosk operational status
+- **Technician Authorization**: Role-based access with specialization tracking
+- **Health Monitoring**: Real-time status tracking with automated scheduling
+
+### Usage Analytics & Loyalty (KioskAnalytics.clar)
+- **Session Analytics**: Detailed tracking of user behavior and preferences
+- **Loyalty Points System**: Reward users for kiosk usage and engagement
+- **Tier-Based Benefits**: Bronze, Silver, Gold, Platinum, Diamond tiers
+- **Behavioral Insights**: Usage patterns, churn risk analysis, and recommendations
+- **Performance Metrics**: Kiosk utilization and efficiency scoring
+- **Reward Catalog**: Configurable loyalty rewards with claim tracking
 
 ## Usage
 
@@ -52,6 +68,46 @@ Kiosafe enables secure, decentralized authentication for kiosk systems. Users re
 
 ```clarity
 (contract-call? .Kiosafe update-user-credentials 0x5678... "NEW_QR_CODE")
+```
+
+### Analytics & Loyalty Functions
+
+#### Record Session Analytics
+
+```clarity
+(contract-call? .KioskAnalytics record-session-analytics u1 u1 u1000 u30 "fingerprint" u5)
+```
+
+#### Create Loyalty Reward
+
+```clarity
+(contract-call? .KioskAnalytics create-loyalty-reward "Free Coffee" "Complimentary coffee from mall cafe" u100 u50 "food")
+```
+
+#### Claim Reward
+
+```clarity
+(contract-call? .KioskAnalytics claim-loyalty-reward u1 u1)
+```
+
+#### Rate Session
+
+```clarity
+(contract-call? .KioskAnalytics rate-session u1 u5) ;; 5-star rating
+```
+
+#### Get User Insights
+
+```clarity
+(contract-call? .KioskAnalytics get-user-insights u1)
+(contract-call? .KioskAnalytics get-churn-risk-indicators u1)
+```
+
+#### Get Analytics Dashboard
+
+```clarity
+(contract-call? .KioskAnalytics get-analytics-dashboard)
+(contract-call? .KioskAnalytics get-kiosk-insights u1)
 ```
 
 ## Read-Only Functions
